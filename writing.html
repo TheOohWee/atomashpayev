@@ -90,118 +90,42 @@
             color: #86868b;
         }
 
-        .article-list {
+        .writing-list {
             max-width: 680px;
             margin: 0 auto;
             padding: 0 2rem 4rem;
+            animation: fadeUp 0.8s ease-out 0.1s both;
         }
 
-        .article-card {
-            background: white;
-            border-radius: 16px;
-            padding: 1.75rem;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            animation: fadeUp 0.8s ease-out both;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
+        .topic { margin-bottom: 2.75rem; }
 
-        .article-card:nth-child(2) { animation-delay: 0.1s; }
-        .article-card:nth-child(3) { animation-delay: 0.2s; }
-        .article-card:nth-child(4) { animation-delay: 0.3s; }
-        .article-card:nth-child(5) { animation-delay: 0.4s; }
-
-        .article-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-        }
-
-        .article-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .article-date {
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #86868b;
-        }
-
-        .article-dot {
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            background: #c7c7cc;
-        }
-
-        .article-read-time {
-            font-size: 0.75rem;
-            font-weight: 400;
-            color: #86868b;
-        }
-
-        .article-title {
-            font-size: 1.2rem;
+        .topic h2 {
+            font-size: 1.1rem;
             font-weight: 600;
-            color: #1d1d1f;
-            margin-bottom: 0.5rem;
-            line-height: 1.35;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.25rem;
         }
 
-        .article-excerpt {
-            font-size: 0.9rem;
-            font-weight: 300;
-            color: #6e6e73;
-            line-height: 1.6;
-            margin-bottom: 0.75rem;
-        }
+        .topic ul { list-style: none; }
 
-        .article-footer {
+        .topic li a {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: space-between;
+            gap: 1.5rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            color: #1d1d1f;
+            text-decoration: none;
+            transition: color 0.3s ease;
         }
 
-        .article-tags {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        }
+        .topic li a:hover { color: #0071e3; }
 
-        .article-tags span {
-            font-size: 0.7rem;
-            font-weight: 500;
-            padding: 0.2rem 0.6rem;
-            border-radius: 20px;
-            background: #f5f5f7;
-            color: #86868b;
-        }
-
-        .read-more {
-            font-size: 0.8rem;
-            color: #0071e3;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
+        .topic time {
             flex-shrink: 0;
-        }
-
-        .read-more svg {
-            width: 14px;
-            height: 14px;
-            transition: transform 0.3s ease;
-        }
-
-        .article-card:hover .read-more svg {
-            transform: translateX(3px);
+            font-size: 0.9rem;
+            color: #6e6e73;
         }
 
         @keyframes fadeUp {
@@ -210,13 +134,7 @@
         }
 
         @media (max-width: 640px) {
-            .article-list {
-                padding: 0 1.25rem 3rem;
-            }
-
-            .article-card {
-                padding: 1.25rem;
-            }
+            .writing-list { padding: 0 1.25rem 3rem; }
         }
     </style>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -234,7 +152,14 @@
         <p>my thoughts</p>
     </header>
 
-    <section class="article-list">
-    </section>
+    <!-- One <section class="topic"> per topic, newest first. -->
+    <main class="writing-list">
+        <section class="topic">
+            <h2>College</h2>
+            <ul>
+                <li><a href="articles/college-and-bench-press-in-gta-vi.html"><span>college &amp; bench press in gta VI</span><time datetime="2026-12-24">Dec 2026</time></a></li>
+            </ul>
+        </section>
+    </main>
 </body>
 </html>
