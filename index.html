@@ -62,7 +62,7 @@
             display: flex;
             align-items: center;
             gap: 1.5rem;
-            margin-bottom: 2.25rem;
+            margin-bottom: 1.6rem;
         }
 
         .top img {
@@ -91,6 +91,13 @@
             color: #6e6e73;
         }
 
+        .profiles {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.4rem;
+            font-size: 0.95rem;
+        }
+
         .bio p {
             margin-bottom: 1.15rem;
             font-size: 1.05rem;
@@ -98,7 +105,7 @@
             color: #333;
         }
 
-        /* Bio links are underlined only on hover; the links at the bottom always are */
+        /* Bio links are underlined only on hover; profile and page links always are */
         a {
             color: #0071e3;
             text-decoration: none;
@@ -142,12 +149,12 @@
             pointer-events: none;
         }
 
-        .links a {
+        .links a, .profiles a {
             text-decoration: underline;
             text-decoration-thickness: 1px;
         }
 
-        .links a:hover { text-decoration-thickness: 2px; }
+        .links a:hover, .profiles a:hover { text-decoration-thickness: 2px; }
 
         /* Holiday lights and tree, shown from December 1 until March 1 */
         .garland {
@@ -200,6 +207,10 @@
             <div>
                 <h1>Amir Tomashpayev</h1>
                 <p class="tagline">CS + Math @ Notre Dame</p>
+                <p class="profiles">
+                    <a href="https://github.com/theoohwee">GitHub</a>
+                    <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn</a>
+                </p>
             </div>
             <button class="tree" id="tree" type="button" aria-label="Snow" aria-pressed="false" title="Click me" hidden><svg viewBox="0 0 100 136" aria-hidden="true">
                 <rect x="44" y="114" width="12" height="18" rx="2" fill="#8a5a3c"/>
@@ -227,8 +238,6 @@
         </div>
 
         <nav class="links" aria-label="Site">
-            <a href="https://github.com/theoohwee">GitHub</a>
-            <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn</a>
             <a href="projects.html">Projects</a>
             <a href="writing.html">Writing</a>
             <a href="classes.html">Classes</a>
