@@ -68,7 +68,24 @@
             color: #1d1d1f;
         }
 
-        nav .spacer { width: 60px; }
+        nav .back, nav .spacer { flex: 1 1 0; }
+        nav .spacer { display: flex; justify-content: flex-end; }
+
+        .snow-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: none;
+            border: 0;
+            font: inherit;
+            font-size: 0.8rem;
+            color: #6e6e73;
+            cursor: pointer;
+        }
+
+        .snow-toggle[hidden] { display: none; }
+        .snow-toggle:hover { color: #1d1d1f; }
+        .snow-toggle svg { width: 17px; height: 23px; margin: -2px 0; }
 
         /* Header */
         .page-header {
@@ -245,9 +262,9 @@
 </head>
 <body>
     <nav>
-        <a href="index.html" class="back">&lsaquo; Home</a>
+        <span class="back"><a href="index.html" class="back">&lsaquo; Home</a></span>
         <span class="nav-title">Projects</span>
-        <span class="spacer"></span>
+        <span class="spacer"><button class="snow-toggle" type="button" data-snow aria-label="Stop the snow" hidden><span data-snow-hint data-stop="stop snow" data-start="start snow"></span><svg viewBox="0 0 100 136" aria-hidden="true"><rect x="44" y="114" width="12" height="18" fill="#8a5a3c"/><path d="M50 64 L92 118 H8 Z" fill="#23804a"/><path d="M50 40 L81 90 H19 Z" fill="#2b9457"/><path d="M50 18 L71 63 H29 Z" fill="#35a866"/><circle cx="50" cy="15" r="10" fill="#ffc53d"/></svg></button></span>
     </nav>
 
     <header class="page-header">
@@ -390,5 +407,6 @@
         </section>
 
     </main>
+    <script src="snow.js"></script>
 </body>
 </html>

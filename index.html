@@ -181,6 +181,13 @@
         .tree svg { display: block; width: 100%; }
         .tree[hidden] { display: none; }
 
+        .hint {
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            text-align: center;
+            color: #6e6e73;
+        }
+
         .ground {
             display: block;
             width: 100%;
@@ -190,15 +197,6 @@
         }
 
         .ground[hidden] { display: none; }
-
-        .snow {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
 
         .links a {
             text-decoration: underline;
@@ -256,7 +254,6 @@
 </head>
 <body>
     <svg class="garland" id="garland" aria-hidden="true" hidden></svg>
-    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
     <main class="home">
         <header class="top">
@@ -269,7 +266,7 @@
                     <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn<span class="arrow" aria-hidden="true">&rsaquo;</span></a>
                 </p>
             </div>
-            <button class="tree" id="tree" type="button" aria-label="Snow" aria-pressed="false" title="Click me" hidden><svg viewBox="0 0 100 136" aria-hidden="true">
+            <button class="tree" id="tree" type="button" data-snow aria-label="Stop the snow" hidden><svg viewBox="0 0 100 136" aria-hidden="true">
                 <rect x="44" y="114" width="12" height="18" rx="2" fill="#8a5a3c"/>
                 <path d="M50 64 L90 113 Q92 118 86 118 H14 Q8 118 10 113 Z" fill="#23804a"/>
                 <path d="M50 40 L79 85 Q81 90 75 90 H25 Q19 90 21 85 Z" fill="#2b9457"/>
@@ -299,6 +296,8 @@
             <p><a href="writing.html">Writing<span class="arrow" aria-hidden="true">&rsaquo;</span></a><span>college &amp; bench press in gta VI</span></p>
             <p><a href="classes.html">Classes<span class="arrow" aria-hidden="true">&rsaquo;</span></a><span>what I take at Notre Dame</span></p>
         </nav>
+
+        <p class="hint" data-snow-hint data-stop="click the tree to stop the snow" data-start="click the tree to bring the snow back" hidden></p>
     </main>
 
     <svg class="ground" id="ground" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" hidden>
@@ -330,63 +329,11 @@
                 svg.innerHTML = '<path class="wire" d="' + wire + '"/>' + bulbs;
             }
             svg.removeAttribute('hidden');
-            document.getElementById('tree').removeAttribute('hidden');
             document.getElementById('ground').removeAttribute('hidden');
             draw();
             window.addEventListener('resize', draw);
-
-            // Snow
-            var canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
-            var tree = document.getElementById('tree'), flakes = [], W, H, frame = 0, last = 0;
-            var on = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            try { if (localStorage.getItem('snow')) on = localStorage.getItem('snow') === 'on'; } catch (e) {}
-
-            function flake(y) {
-                var depth = Math.random();
-                return { x: Math.random() * W, y: y, r: 1.2 + depth * 2.6, v: 18 + depth * 34, a: 0.3 + depth * 0.45, p: Math.random() * 6.28 };
-            }
-            function size() {
-                var d = window.devicePixelRatio || 1;
-                W = window.innerWidth; H = window.innerHeight;
-                canvas.width = W * d; canvas.height = H * d;
-                ctx.setTransform(d, 0, 0, d, 0, 0);
-                var count = Math.min(90, Math.round(W * H / 12000));
-                flakes = [];
-                for (var i = 0; i < count; i++) flakes.push(flake(Math.random() * H));
-            }
-            function tick(t) {
-                var dt = Math.min(0.05, (t - (last || t)) / 1000);
-                last = t;
-                ctx.clearRect(0, 0, W, H);
-                ctx.fillStyle = '#9dc1e6';
-                for (var i = 0; i < flakes.length; i++) {
-                    var f = flakes[i];
-                    f.y += f.v * dt;
-                    f.x += Math.sin(t / 1600 + f.p) * 12 * dt;
-                    if (f.y > H + 5) f = flakes[i] = flake(-5);
-                    ctx.globalAlpha = f.a;
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-                    ctx.fill();
-                }
-                frame = requestAnimationFrame(tick);
-            }
-            function setSnow(state) {
-                on = state;
-                tree.setAttribute('aria-pressed', on);
-                cancelAnimationFrame(frame);
-                last = 0;
-                if (on) frame = requestAnimationFrame(tick);
-                else ctx.clearRect(0, 0, W, H);
-            }
-            tree.addEventListener('click', function () {
-                setSnow(!on);
-                try { localStorage.setItem('snow', on ? 'on' : 'off'); } catch (e) {}
-            });
-            window.addEventListener('resize', size);
-            size();
-            setSnow(on);
         })();
     </script>
+    <script src="snow.js"></script>
 </body>
 </html>
