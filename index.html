@@ -98,14 +98,14 @@
             color: #333;
         }
 
+        /* No underlines on the homepage until hover, to keep it uncluttered */
         a {
             color: #0071e3;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
+            text-decoration: none;
             text-underline-offset: 4px;
         }
 
-        a:hover { text-decoration-thickness: 2px; }
+        a:hover, a:focus-visible { text-decoration: underline; }
 
         .links {
             display: flex;
@@ -117,15 +117,32 @@
             border-top: 1px solid rgba(0, 0, 0, 0.08);
         }
 
+        /* The tree is a button: click it to start or stop the snow */
         .tree {
             width: 84px;
             flex-shrink: 0;
-            margin-left: auto;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            transform-origin: 50% 95%;
+            transition: transform 0.4s ease;
         }
 
+        .tree:hover { transform: rotate(-3deg) scale(1.05); }
+        .tree:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; border-radius: 8px; }
+        .tree svg { display: block; width: 100%; }
         .tree[hidden] { display: none; }
 
-        /* Holiday lights and tree, shown December 1 to January 15 */
+        .snow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Holiday lights and tree, shown from December 1 until March 1 */
         .garland {
             position: absolute;
             top: 0;
@@ -168,6 +185,7 @@
 </head>
 <body>
     <svg class="garland" id="garland" aria-hidden="true" hidden></svg>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
     <main class="home">
         <header class="top">
@@ -176,7 +194,7 @@
                 <h1>Amir Tomashpayev</h1>
                 <p class="tagline">CS + Math @ Notre Dame</p>
             </div>
-            <svg class="tree" id="tree" viewBox="0 0 100 136" aria-hidden="true" hidden>
+            <button class="tree" id="tree" type="button" aria-label="Snow" aria-pressed="false" title="Click me" hidden><svg viewBox="0 0 100 136" aria-hidden="true">
                 <rect x="44" y="114" width="12" height="18" rx="2" fill="#8a5a3c"/>
                 <path d="M50 64 L90 113 Q92 118 86 118 H14 Q8 118 10 113 Z" fill="#23804a"/>
                 <path d="M50 40 L79 85 Q81 90 75 90 H25 Q19 90 21 85 Z" fill="#2b9457"/>
@@ -193,12 +211,13 @@
                 <circle class="bulb" cx="64" cy="108" r="3" fill="#bf5af2" style="animation-delay:-2.7s"/>
                 <circle class="bulb" cx="78" cy="111" r="3" fill="#ffb340" style="animation-delay:-3.4s"/>
                 <path d="M50 4 L53.5 12.2 L62.4 13 L55.7 18.8 L57.6 27.5 L50 22.9 L42.4 27.5 L44.3 18.8 L37.6 13 L46.5 12.2 Z" fill="#ffc53d"/>
-            </svg>
+            </svg></button>
         </header>
 
         <div class="bio">
-            <p>I did physics olympiads in high school, and I love problem solving and reading books. I like machines, mathematics, and stuff like that.</p>
-            <p>I express myself through the things I make, such as this website, my writing, and my code.</p>
+            <p>I love problem solving, music, and books. In high school, I used to study for and participate in <a href="https://www.linkedin.com/in/amirtomashpayev/details/honors/">physics olympiads</a>.</p>
+            <p>Now, I do undergrad <a href="https://halab.nd.edu/people/undergraduate-research-assistants/amir-tomashpayev">research</a>, with previous deep learning work at <a href="https://arikanlab.nd.edu/people/">Arikan Lab</a>.</p>
+            <p>I love to express myself through various things, such as this website, my <a href="writing.html">essays</a>, and my code.</p>
         </div>
 
         <nav class="links" aria-label="Site">
@@ -212,8 +231,8 @@
 
     <script>
         (function () {
-            var now = new Date(), m = now.getMonth();
-            if (!(m === 11 || (m === 0 && now.getDate() <= 15))) return;
+            var month = new Date().getMonth();
+            if (month !== 11 && month > 1) return; // December, January, February
             var svg = document.getElementById('garland');
             var colors = ['#ff453a', '#ffb340', '#30b85c', '#2f8fff', '#bf5af2'];
             function draw() {
@@ -237,6 +256,58 @@
             document.getElementById('tree').removeAttribute('hidden');
             draw();
             window.addEventListener('resize', draw);
+
+            // Snow
+            var canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
+            var tree = document.getElementById('tree'), flakes = [], W, H, frame = 0, last = 0;
+            var on = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            try { if (localStorage.getItem('snow')) on = localStorage.getItem('snow') === 'on'; } catch (e) {}
+
+            function flake(y) {
+                var depth = Math.random();
+                return { x: Math.random() * W, y: y, r: 1.2 + depth * 2.6, v: 18 + depth * 34, a: 0.3 + depth * 0.45, p: Math.random() * 6.28 };
+            }
+            function size() {
+                var d = window.devicePixelRatio || 1;
+                W = window.innerWidth; H = window.innerHeight;
+                canvas.width = W * d; canvas.height = H * d;
+                ctx.setTransform(d, 0, 0, d, 0, 0);
+                var count = Math.min(90, Math.round(W * H / 12000));
+                flakes = [];
+                for (var i = 0; i < count; i++) flakes.push(flake(Math.random() * H));
+            }
+            function tick(t) {
+                var dt = Math.min(0.05, (t - (last || t)) / 1000);
+                last = t;
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = '#9dc1e6';
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+                    f.y += f.v * dt;
+                    f.x += Math.sin(t / 1600 + f.p) * 12 * dt;
+                    if (f.y > H + 5) f = flakes[i] = flake(-5);
+                    ctx.globalAlpha = f.a;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+                    ctx.fill();
+                }
+                frame = requestAnimationFrame(tick);
+            }
+            function setSnow(state) {
+                on = state;
+                tree.setAttribute('aria-pressed', on);
+                cancelAnimationFrame(frame);
+                last = 0;
+                if (on) frame = requestAnimationFrame(tick);
+                else ctx.clearRect(0, 0, W, H);
+            }
+            tree.addEventListener('click', function () {
+                setSnow(!on);
+                try { localStorage.setItem('snow', on ? 'on' : 'off'); } catch (e) {}
+            });
+            window.addEventListener('resize', size);
+            size();
+            setSnow(on);
         })();
     </script>
 </body>
