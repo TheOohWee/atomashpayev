@@ -79,6 +79,10 @@
             font-weight: 600;
             letter-spacing: -0.025em;
             line-height: 1.2;
+            background: linear-gradient(135deg, #1d1d1f 0%, #6e6e73 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .tagline {
@@ -106,13 +110,22 @@
         .links {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 0.75rem 1.5rem;
             margin-top: 2rem;
             padding-top: 1.5rem;
             border-top: 1px solid rgba(0, 0, 0, 0.08);
         }
 
-        /* Holiday lights, shown December 1 to January 15 */
+        .tree {
+            width: 84px;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .tree[hidden] { display: none; }
+
+        /* Holiday lights and tree, shown December 1 to January 15 */
         .garland {
             position: absolute;
             top: 0;
@@ -125,7 +138,7 @@
 
         .garland .wire { fill: none; stroke: #6e6e73; stroke-width: 1.25; }
         .garland .cap { fill: #6e6e73; }
-        .garland .bulb { animation: twinkle 3.6s ease-in-out infinite; }
+        .garland .bulb, .tree .bulb { animation: twinkle 3.6s ease-in-out infinite; }
 
         @keyframes twinkle {
             0%, 100% { opacity: 1; }
@@ -139,14 +152,15 @@
 
         @media (max-width: 480px) {
             .home { padding: 6.5rem 1.25rem 3rem; }
-            .top { gap: 1.1rem; }
-            .top img { width: 80px; height: 80px; }
-            h1 { font-size: 1.5rem; }
-            .tagline { font-size: 0.95rem; }
+            .top { gap: 0.8rem; }
+            .top img { width: 68px; height: 68px; }
+            h1 { font-size: 1.3rem; }
+            .tagline { font-size: 0.9rem; }
+            .tree { width: 50px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .home, .garland .bulb { animation: none; }
+            .home, .garland .bulb, .tree .bulb { animation: none; }
         }
     </style>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -162,20 +176,37 @@
                 <h1>Amir Tomashpayev</h1>
                 <p class="tagline">CS + Math @ Notre Dame</p>
             </div>
+            <svg class="tree" id="tree" viewBox="0 0 100 136" aria-hidden="true" hidden>
+                <rect x="44" y="114" width="12" height="18" rx="2" fill="#8a5a3c"/>
+                <path d="M50 64 L90 113 Q92 118 86 118 H14 Q8 118 10 113 Z" fill="#23804a"/>
+                <path d="M50 40 L79 85 Q81 90 75 90 H25 Q19 90 21 85 Z" fill="#2b9457"/>
+                <path d="M50 18 L69 58 Q71 63 65 63 H35 Q29 63 31 58 Z" fill="#35a866"/>
+                <circle class="bulb" cx="50" cy="42" r="3" fill="#ff453a" style="animation-delay:-0.0s"/>
+                <circle class="bulb" cx="38" cy="56" r="3" fill="#ffd60a" style="animation-delay:-0.7s"/>
+                <circle class="bulb" cx="60" cy="60" r="3" fill="#ffb340" style="animation-delay:-1.4s"/>
+                <circle class="bulb" cx="44" cy="74" r="3" fill="#2f8fff" style="animation-delay:-2.1s"/>
+                <circle class="bulb" cx="70" cy="82" r="3" fill="#ff453a" style="animation-delay:-2.8s"/>
+                <circle class="bulb" cx="30" cy="84" r="3" fill="#ffb340" style="animation-delay:-3.5s"/>
+                <circle class="bulb" cx="54" cy="92" r="3" fill="#ffd60a" style="animation-delay:-0.6s"/>
+                <circle class="bulb" cx="24" cy="108" r="3" fill="#2f8fff" style="animation-delay:-1.3s"/>
+                <circle class="bulb" cx="42" cy="106" r="3" fill="#ff453a" style="animation-delay:-2.0s"/>
+                <circle class="bulb" cx="64" cy="108" r="3" fill="#bf5af2" style="animation-delay:-2.7s"/>
+                <circle class="bulb" cx="78" cy="111" r="3" fill="#ffb340" style="animation-delay:-3.4s"/>
+                <path d="M50 4 L53.5 12.2 L62.4 13 L55.7 18.8 L57.6 27.5 L50 22.9 L42.4 27.5 L44.3 18.8 L37.6 13 L46.5 12.2 Z" fill="#ffc53d"/>
+            </svg>
         </header>
 
         <div class="bio">
-            <p>I came to college from Kazakhstan as a physics olympiad kid who had never coded. A year and a half later, I'm a computer science and math major who has built a <a href="https://github.com/TheOohWee/CSE-10124-LAB-4">GPT from scratch</a> and a <a href="https://github.com/TheOohWee/space-drifting">space shooter in C</a>, and spends too much time customizing tmux.</p>
-            <p>I like doing things the hard way. Writing code or an <a href="articles/college-and-bench-press-in-gta-vi.html">essay</a> by hand is how I express myself as an artist, and letting AI do it for me feels like bench pressing in GTA 6.</p>
-            <p>I also like building with friends. <a href="https://github.com/Matusvec/ember">Ember</a>, which lets you control a computer with your face and hands, won first place at Hesburgh Hack. Away from the keyboard, I'm reading, at the gym, or in a city I haven't seen before.</p>
+            <p>I did physics olympiads in high school, and I love problem solving and reading books. I like machines, mathematics, and stuff like that.</p>
+            <p>I express myself through the things I make, such as this website, my writing, and my code.</p>
         </div>
 
         <nav class="links" aria-label="Site">
-            <a href="writing.html">Writing</a>
-            <a href="projects.html">Projects</a>
-            <a href="classes.html">Classes</a>
             <a href="https://github.com/theoohwee">GitHub</a>
             <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn</a>
+            <a href="projects.html">Projects</a>
+            <a href="writing.html">Writing</a>
+            <a href="classes.html">Classes</a>
         </nav>
     </main>
 
@@ -203,6 +234,7 @@
                 svg.innerHTML = '<path class="wire" d="' + wire + '"/>' + bulbs;
             }
             svg.removeAttribute('hidden');
+            document.getElementById('tree').removeAttribute('hidden');
             draw();
             window.addEventListener('resize', draw);
         })();
