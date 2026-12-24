@@ -51,7 +51,9 @@
 
         nav a.back {
             color: #0071e3;
-            text-decoration: none;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
             font-size: 0.9rem;
             font-weight: 400;
             transition: color 0.3s;
@@ -115,12 +117,17 @@
             gap: 1.5rem;
             padding: 0.9rem 0;
             border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-            color: #1d1d1f;
+            color: #0071e3;
             text-decoration: none;
-            transition: color 0.3s ease;
         }
 
-        .topic li a:hover { color: #0071e3; }
+        .topic li a span {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+        .topic li a:hover span { text-decoration-thickness: 2px; }
 
         .topic time {
             flex-shrink: 0;

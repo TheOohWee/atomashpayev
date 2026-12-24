@@ -52,7 +52,9 @@
 
         nav a.back {
             color: #0071e3;
-            text-decoration: none;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
             font-size: 0.9rem;
             font-weight: 400;
             transition: color 0.3s;
@@ -159,7 +161,7 @@
         }
 
         a.project-item:hover { background: #f0f0f2; }
-        a.project-item:hover .title { color: #0071e3; }
+        a.project-item:hover .title { text-decoration-thickness: 2px; }
         a.project-item:hover .arrow { opacity: 1; transform: translateX(3px); }
 
         .num {
@@ -183,8 +185,10 @@
         .title {
             font-size: 1rem;
             font-weight: 600;
-            color: #1d1d1f;
-            transition: color 0.25s ease;
+            color: #0071e3;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
         }
 
         .arrow {

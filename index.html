@@ -48,180 +48,164 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #fafafa;
             color: #1d1d1f;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             min-height: 100vh;
         }
 
-        .hero {
-            text-align: center;
-            padding: 2rem;
-            max-width: 680px;
-            animation: fadeUp 1s ease-out;
+        .home {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 8.5rem 2rem 4rem;
+            animation: fadeUp 0.8s ease-out;
         }
 
-        .profile-container {
-            width: 180px;
-            height: 180px;
-            margin: 0 auto 2.5rem;
-            border-radius: 50%;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            background: linear-gradient(135deg, #e8eaf6, #f3e5f5, #fce4ec);
+        .top {
             display: flex;
             align-items: center;
-            justify-content: center;
-            animation: profileFloat 3s ease-in-out infinite;
-            overflow: hidden;
+            gap: 1.5rem;
+            margin-bottom: 2.25rem;
         }
 
-        .profile-container:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-            animation: none;
-        }
-
-        .profile-container img {
-            width: 100%;
-            height: 100%;
+        .top img {
+            width: 104px;
+            height: 104px;
+            flex-shrink: 0;
+            border-radius: 50%;
             object-fit: cover;
-        }
-
-        @keyframes profileFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .greeting {
-            font-size: 0.875rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #86868b;
-            margin-bottom: 0.75rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
         }
 
         h1 {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-size: 2rem;
             font-weight: 600;
             letter-spacing: -0.025em;
-            line-height: 1.1;
-            margin-bottom: 1.25rem;
-            background: linear-gradient(135deg, #1d1d1f 0%, #6e6e73 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            line-height: 1.2;
         }
 
         .tagline {
-            font-size: 1.25rem;
-            font-weight: 300;
+            margin-top: 0.25rem;
+            font-size: 1.05rem;
             color: #6e6e73;
-            line-height: 1.5;
-            margin-bottom: 1.25rem;
         }
 
-        .intro {
-            max-width: 540px;
-            margin: 0 auto 2.25rem;
-            font-size: 1rem;
-            line-height: 1.65;
-            color: #6e6e73;
+        .bio p {
+            margin-bottom: 1.15rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #333;
         }
+
+        a {
+            color: #0071e3;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+        a:hover { text-decoration-thickness: 2px; }
 
         .links {
             display: flex;
-            gap: 1.5rem;
-            justify-content: center;
             flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
         }
 
-        .links a {
-            color: #0071e3;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 400;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .links a::after {
-            content: '';
+        /* Holiday lights, shown December 1 to January 15 */
+        .garland {
             position: absolute;
-            bottom: -2px;
+            top: 0;
             left: 0;
-            width: 0;
-            height: 1px;
-            background: #0071e3;
-            transition: width 0.3s ease;
-        }
-
-        .links a:hover {
-            color: #0077ed;
-        }
-
-        .links a:hover::after {
             width: 100%;
+            height: 76px;
+            overflow: hidden;
+            pointer-events: none;
         }
 
-        .links a span {
-            font-size: 0.75rem;
-            margin-left: 0.15rem;
-            transition: transform 0.3s ease;
-            display: inline-block;
-        }
+        .garland .wire { fill: none; stroke: #6e6e73; stroke-width: 1.25; }
+        .garland .cap { fill: #6e6e73; }
+        .garland .bulb { animation: twinkle 3.6s ease-in-out infinite; }
 
-        .links a:hover span {
-            transform: translateX(3px);
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
 
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 480px) {
-            .profile-container {
-                width: 140px;
-                height: 140px;
-                margin-bottom: 2rem;
-            }
+            .home { padding: 6.5rem 1.25rem 3rem; }
+            .top { gap: 1.1rem; }
+            .top img { width: 80px; height: 80px; }
+            h1 { font-size: 1.5rem; }
+            .tagline { font-size: 0.95rem; }
+        }
 
-            .tagline {
-                font-size: 1.1rem;
-            }
-
-            .links {
-                gap: 1rem;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .home, .garland .bulb { animation: none; }
         }
     </style>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-    <main class="hero">
-        <div class="profile-container">
+    <svg class="garland" id="garland" aria-hidden="true" hidden></svg>
+
+    <main class="home">
+        <header class="top">
             <img src="assets/profile.jpg" alt="Amir Tomashpayev">
+            <div>
+                <h1>Amir Tomashpayev</h1>
+                <p class="tagline">CS + Math @ Notre Dame</p>
+            </div>
+        </header>
+
+        <div class="bio">
+            <p>I came to college from Kazakhstan as a physics olympiad kid who had never coded. A year and a half later, I'm a computer science and math major who has built a <a href="https://github.com/TheOohWee/CSE-10124-LAB-4">GPT from scratch</a> and a <a href="https://github.com/TheOohWee/space-drifting">space shooter in C</a>, and spends too much time customizing tmux.</p>
+            <p>I like doing things the hard way. Writing code or an <a href="articles/college-and-bench-press-in-gta-vi.html">essay</a> by hand is how I express myself as an artist, and letting AI do it for me feels like bench pressing in GTA 6.</p>
+            <p>I also like building with friends. <a href="https://github.com/Matusvec/ember">Ember</a>, which lets you control a computer with your face and hands, won first place at Hesburgh Hack. Away from the keyboard, I'm reading, at the gym, or in a city I haven't seen before.</p>
         </div>
-        <p class="greeting">Hi, my name is </p>
-        <h1>Amir Tomashpayev.</h1>
-        <p class="tagline">CS + Math @ Notre Dame</p>
-        <p class="intro">I'm a sophomore from Kazakhstan. I came to college as a physics major with an olympiad background and had never coded before. In January 2026 I switched to computer science and math, and now I love computers, machines, and mathematics.</p>
-        <nav class="links">
-            <a href="https://github.com/theoohwee">GitHub <span>&rsaquo;</span></a>
-            <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn <span>&rsaquo;</span></a>
-            <a href="projects.html">Projects <span>&rsaquo;</span></a>
-            <a href="writing.html">Writing <span>&rsaquo;</span></a>
-            <a href="classes.html">Classes <span>&rsaquo;</span></a>
+
+        <nav class="links" aria-label="Site">
+            <a href="writing.html">Writing</a>
+            <a href="projects.html">Projects</a>
+            <a href="classes.html">Classes</a>
+            <a href="https://github.com/theoohwee">GitHub</a>
+            <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn</a>
         </nav>
     </main>
+
+    <script>
+        (function () {
+            var now = new Date(), m = now.getMonth();
+            if (!(m === 11 || (m === 0 && now.getDate() <= 15))) return;
+            var svg = document.getElementById('garland');
+            var colors = ['#ff453a', '#ffb340', '#30b85c', '#2f8fff', '#bf5af2'];
+            function draw() {
+                var w = document.documentElement.clientWidth;
+                var swags = Math.max(2, Math.round(w / 260)), span = w / swags, n = 5, sag = 26, c = 0;
+                var wire = 'M0 6', bulbs = '';
+                for (var s = 0; s < swags; s++) {
+                    wire += ' Q' + (s + 0.5) * span + ' ' + (6 + 2 * sag) + ' ' + (s + 1) * span + ' 6';
+                    for (var b = 0; b < n; b++, c++) {
+                        var t = (b + 0.5) / n, x = (s + t) * span, y = 6 + 4 * sag * t * (1 - t);
+                        var color = colors[c % colors.length];
+                        bulbs += '<g transform="translate(' + x + ' ' + y + ')"><rect class="cap" x="-2.5" y="-1" width="5" height="6" rx="1"/>' +
+                            '<g class="bulb" style="animation-delay:-' + (c * 0.7 % 3.6).toFixed(1) + 's">' +
+                            '<circle cy="12" r="17" fill="' + color + '" opacity="0.13"/><circle cy="12" r="11" fill="' + color + '" opacity="0.2"/>' +
+                            '<circle cy="12" r="6.5" fill="' + color + '"/><circle cx="-2" cy="10" r="1.8" fill="#fff" opacity="0.75"/></g></g>';
+                    }
+                }
+                svg.innerHTML = '<path class="wire" d="' + wire + '"/>' + bulbs;
+            }
+            svg.removeAttribute('hidden');
+            draw();
+            window.addEventListener('resize', draw);
+        })();
+    </script>
 </body>
 </html>

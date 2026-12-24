@@ -44,7 +44,9 @@
 
         nav a.back {
             color: #0071e3;
-            text-decoration: none;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
             font-size: 0.9rem;
             font-weight: 400;
             transition: color 0.3s;
@@ -83,10 +85,10 @@
         }
 
         .article-header h1 {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.2;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
             margin-bottom: 1rem;
             color: #1d1d1f;
         }
@@ -115,6 +117,19 @@
             margin-bottom: 1.5rem;
             text-align: left;
         }
+        .article-body a {
+            color: #0071e3;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+        /* Side notes: thanks, credits, quotes */
+        .article-body blockquote {
+            margin: 0 0 2rem;
+            padding: 0.35rem 0 0.35rem 1.5rem;
+            border-left: 3px solid #0071e3;
+        }
+        .article-body blockquote p:last-child { margin-bottom: 0; }
         /* One style for every standout line: quotes, turning points, section openers */
         .article-body p.key-line {
             text-align: left;
@@ -142,7 +157,9 @@
 
         .article-footer a {
             color: #0071e3;
-            text-decoration: none;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
             font-size: 0.9rem;
             font-weight: 500;
         }
@@ -182,7 +199,7 @@
         </header>
 
         <div class="article-body">
-            <p><em>Thanks to Aleks, Alton, George, Matus, and many other amazing people for making Notre Dame feel like home. Thanks to Ilyas and Nursultan for their support even though we are thousands of miles apart.</em></p>
+            <blockquote><p>Thanks to Aleks, Alton, George, Matus, and many other amazing people for making Notre Dame feel like home. Thanks to Ilyas and Nursultan for their support even though we are thousands of miles apart.</p></blockquote>
 
             <p>It&rsquo;s the holiday season, and I just finished my third semester at Notre Dame. I am sipping hot tea and chillaxing in my bed back in Kazakhstan after a 44-hour trip from campus. In this unapologetic and absolutely unsolicited writing, I would love to reflect on my time at college and defend the importance of higher education in the era of AI, which a lot of people associate with doom and despair or &ldquo;let&rsquo;s drop out to get into YC and make a B2B SaaS&rdquo;.</p>
 
@@ -222,7 +239,7 @@
 
             <p>Notre Dame has opened a door for me, and I hope I will grow into an individual who will use my education to open doors for others.</p>
 
-            <p><em>I wrote this essay myself and used AI to help edit it: grammar, structure, and some wording.</em></p>
+            <blockquote><p>I wrote this essay myself and used AI to help edit it: grammar, structure, and some wording.</p></blockquote>
         </div>
 
         <div class="article-footer">
