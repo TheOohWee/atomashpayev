@@ -102,6 +102,18 @@
             color: #6e6e73;
         }
 
+        .links a, .profiles a { white-space: nowrap; }
+
+        /* Small arrow after a link, nudges right on hover */
+        .arrow {
+            display: inline-block;
+            margin-left: 0.3rem;
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        a:hover .arrow, a:focus-visible .arrow { transform: translateX(3px); }
+
         /* Underline slides in from the left on hover */
         .profiles a {
             color: inherit;
@@ -146,7 +158,7 @@
             border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         }
 
-        .links span {
+        .links p > span {
             font-size: 0.9rem;
             color: #6e6e73;
             text-align: right;
@@ -227,11 +239,16 @@
             h1 { font-size: 1.3rem; }
             .tagline { font-size: 0.9rem; }
             .tree { width: 50px; margin-left: 0.75rem; }
+            .profiles { gap: 0.4rem; font-size: 0.9rem; }
+        }
+
+        @media (max-width: 350px) {
+            .tree { width: 44px; margin-left: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             .home, .garland .bulb, .tree .bulb { animation: none; }
-            .profiles a { transition: none; }
+            .profiles a, .arrow { transition: none; }
         }
     </style>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -248,8 +265,8 @@
                 <h1>Amir Tomashpayev</h1>
                 <p class="tagline">CS + Math @ Notre Dame</p>
                 <p class="profiles">
-                    <a href="https://github.com/theoohwee">GitHub</a><span aria-hidden="true">|</span>
-                    <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn</a>
+                    <a href="https://github.com/theoohwee">GitHub<span class="arrow" aria-hidden="true">&rsaquo;</span></a><span aria-hidden="true">|</span>
+                    <a href="https://linkedin.com/in/amirtomashpayev">LinkedIn<span class="arrow" aria-hidden="true">&rsaquo;</span></a>
                 </p>
             </div>
             <button class="tree" id="tree" type="button" aria-label="Snow" aria-pressed="false" title="Click me" hidden><svg viewBox="0 0 100 136" aria-hidden="true">
@@ -278,9 +295,9 @@
         </div>
 
         <nav class="links" aria-label="Site">
-            <p><a href="projects.html">Projects</a><span>hackathons, machine learning, games</span></p>
-            <p><a href="writing.html">Writing</a><span>college &amp; bench press in gta VI</span></p>
-            <p><a href="classes.html">Classes</a><span>what I take at Notre Dame</span></p>
+            <p><a href="projects.html">Projects<span class="arrow" aria-hidden="true">&rsaquo;</span></a><span>hackathons, machine learning, games</span></p>
+            <p><a href="writing.html">Writing<span class="arrow" aria-hidden="true">&rsaquo;</span></a><span>college &amp; bench press in gta VI</span></p>
+            <p><a href="classes.html">Classes<span class="arrow" aria-hidden="true">&rsaquo;</span></a><span>what I take at Notre Dame</span></p>
         </nav>
     </main>
 
