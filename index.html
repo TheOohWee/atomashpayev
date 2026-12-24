@@ -98,7 +98,7 @@
             color: #333;
         }
 
-        /* No underlines on the homepage until hover, to keep it uncluttered */
+        /* Bio links are underlined only on hover; the links at the bottom always are */
         a {
             color: #0071e3;
             text-decoration: none;
@@ -141,6 +141,13 @@
             z-index: -1;
             pointer-events: none;
         }
+
+        .links a {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+        }
+
+        .links a:hover { text-decoration-thickness: 2px; }
 
         /* Holiday lights and tree, shown from December 1 until March 1 */
         .garland {
@@ -216,8 +223,7 @@
 
         <div class="bio">
             <p>I love problem solving, music, and books. In high school, I used to study for and participate in <a href="https://www.linkedin.com/in/amirtomashpayev/details/honors/">physics olympiads</a>.</p>
-            <p>Now, I do undergrad <a href="https://halab.nd.edu/people/undergraduate-research-assistants/amir-tomashpayev">research</a>, with previous deep learning work at <a href="https://arikanlab.nd.edu/people/">Arikan Lab</a>.</p>
-            <p>I love to express myself through various things, such as this website, my <a href="writing.html">essays</a>, and my code.</p>
+            <p>Now, I do undergrad <a href="https://halab.nd.edu/people/undergraduate-research-assistants/amir-tomashpayev">research</a>, with previous deep learning work at <a href="https://arikanlab.nd.edu/people/">Arikan Lab</a>. I love to express myself through various things, such as this website, my <a href="writing.html">essays</a>, and my code.</p>
         </div>
 
         <nav class="links" aria-label="Site">
