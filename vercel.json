@@ -7,7 +7,12 @@
     },
     {
       "source": "/articles.html",
-      "destination": "/blog.html",
+      "destination": "/writing.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/writing.html",
       "permanent": true
     }
   ],
